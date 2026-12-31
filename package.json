@@ -58,7 +58,8 @@
     "site:check": "npm run site:build && node scripts/check-site.mjs",
     "site:preview": "npm run site:build && node scripts/preview-site.mjs",
     "benchmark": "node bench/run.mjs",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run example:check && npm run build && npm run site:check"
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run example:check && npm run build && npm run site:check",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
