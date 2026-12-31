@@ -21,19 +21,34 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
     },
     "./json": {
-      "types": "./dist/types/format/json.d.ts",
-      "import": "./dist/esm/format/json.js",
-      "require": "./dist/cjs/format/json.js"
+      "import": {
+        "types": "./dist/types/format/json.d.ts",
+        "default": "./dist/esm/format/json.js"
+      },
+      "require": {
+        "types": "./dist/cjs/format/json.d.ts",
+        "default": "./dist/cjs/format/json.js"
+      }
     },
     "./dot": {
-      "types": "./dist/types/format/dot.d.ts",
-      "import": "./dist/esm/format/dot.js",
-      "require": "./dist/cjs/format/dot.js"
+      "import": {
+        "types": "./dist/types/format/dot.d.ts",
+        "default": "./dist/esm/format/dot.js"
+      },
+      "require": {
+        "types": "./dist/cjs/format/dot.d.ts",
+        "default": "./dist/cjs/format/dot.js"
+      }
     }
   },
   "files": [
