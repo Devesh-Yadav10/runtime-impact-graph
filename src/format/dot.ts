@@ -2,7 +2,15 @@ import { canonicalizeSnapshot } from '../model/snapshot.js';
 import type { GraphSnapshotV1 } from '../model/types.js';
 
 function quote(value: string): string {
-  return JSON.stringify(value);
+  // DOT does not interpret JSON's control-character escapes (other than \n).
+  return JSON.stringify(
+    Array.from(value, (character) => {
+      const code = character.codePointAt(0)!;
+      return (code < 32 && code !== 10) || (code >= 127 && code <= 159)
+        ? ' '
+        : character;
+    }).join(''),
+  );
 }
 
 export function toDot(snapshot: GraphSnapshotV1): string {
