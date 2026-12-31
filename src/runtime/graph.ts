@@ -228,6 +228,10 @@ export class Graph {
       assertEmptyPlainEdgeMetadata(options.metadata);
     }
     if (!this.#nodes.has(fromId) || !this.#nodes.has(toId)) {
+      if (this.#onLimit === 'drop' && this.#warnings.has('node-limit')) {
+        this.#prepareLimitMutation('edge-limit')();
+        return;
+      }
       throw new Error('Both dependency nodes must already be registered.');
     }
     this.#prepareEdgeMutation(fromId, toId, 'dependsOn')();

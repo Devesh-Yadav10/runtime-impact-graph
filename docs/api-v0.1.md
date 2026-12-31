@@ -43,7 +43,10 @@ await graph.run(async () => {
   `work`, and records `activeParent -> descriptor` as a `contains` edge.
 - `graph.observe(descriptor)` observes a node without changing the active scope.
 - `graph.dependsOn(fromId, toId)` records `fromId -> toId`. Read it as “the node
-  at `toId` depends on the node at `fromId`.” Both nodes must already exist.
+  at `toId` depends on the node at `fromId`.” Both nodes must already exist
+  unless `onLimit: 'drop'` has already recorded a node-limit warning. In that
+  case, a missing endpoint drops the dependency and counts an edge-limit warning
+  without retaining the endpoint identifier.
 - `graph.snapshot()` returns the current portable v0.1 aggregate.
 
 `run`, `withNode`, `observe`, and `dependsOn` record observations. They do not

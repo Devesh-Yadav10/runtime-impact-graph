@@ -750,6 +750,48 @@ describe('package foundation', () => {
     assert.doesNotMatch(toCanonicalJson(graph.snapshot()), /private-id/);
   });
 
+  it('counts dependencies on missing nodes after a node was dropped', () => {
+    const graph = createGraph({
+      metadataSchema: {},
+      maxNodes: 1,
+      onLimit: 'drop',
+    });
+
+    graph.run(() => {
+      graph.observe({ id: 'accepted', kind: 'resource', label: 'Accepted' });
+      assert.throws(
+        () => graph.dependsOn('accepted', 'unknown'),
+        /Both dependency nodes must already be registered/,
+      );
+      graph.observe({ id: 'private-id', kind: 'resource', label: 'Dropped' });
+      graph.dependsOn('accepted', 'private-id');
+      graph.dependsOn('private-id', 'accepted');
+      graph.dependsOn('accepted', 'accepted');
+    });
+
+    const snapshot = graph.snapshot();
+    assert.deepEqual(snapshot.edges, [
+      { from: 'accepted', to: 'accepted', kind: 'dependsOn', observations: 1 },
+    ]);
+    assert.deepEqual(snapshot.warnings, [
+      { code: 'edge-limit', count: 2 },
+      { code: 'node-limit', count: 1 },
+    ]);
+    assert.doesNotMatch(toCanonicalJson(snapshot), /private-id/);
+  });
+
+  it('still rejects missing dependency nodes in throw mode', () => {
+    const graph = createGraph({ metadataSchema: {}, maxNodes: 1 });
+    graph.run(() => {
+      graph.observe({ id: 'accepted', kind: 'resource', label: 'Accepted' });
+      assert.throws(
+        () => graph.dependsOn('accepted', 'unknown'),
+        /Both dependency nodes must already be registered/,
+      );
+    });
+    assert.deepEqual(graph.snapshot().warnings, []);
+  });
+
   it('keeps intentionally interleaved execution roots isolated', async () => {
     const graph = createGraph({ metadataSchema: {} });
     let releaseFirst: (() => void) | undefined;
