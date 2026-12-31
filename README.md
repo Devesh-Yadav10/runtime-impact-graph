@@ -163,9 +163,9 @@ npm run verify
 ```
 
 `npm run verify` runs formatting, lint, strict type checks, the full test suite,
-checked showcase-artifact parity, and both ESM and CommonJS builds. The separate
-compatibility lane verifies clean package installation and the documented Node
-matrix before release.
+checked showcase-artifact parity, and both ESM and CommonJS builds. Pull requests run these checks on Node 22.15.0 and 24.
+Each job also packs the build, installs the archive in a clean directory and
+loads the package using both `require` and `import`.
 
 ## Local benchmark evidence
 
