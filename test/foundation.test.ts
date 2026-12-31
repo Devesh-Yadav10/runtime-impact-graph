@@ -543,6 +543,23 @@ describe('package foundation', () => {
     );
   });
 
+  it('replaces unsupported control characters in DOT labels without losing newlines', () => {
+    const graph = createGraph({ metadataSchema: {} });
+    graph.run(() => {
+      graph.observe({
+        id: 'controls',
+        kind: 'resource',
+        label: 'tab\there\rbell\u0007delete\u007fnext\nline',
+      });
+    });
+
+    assert.ok(
+      toDot(graph.snapshot()).includes(
+        '"controls" [label="tab here bell delete next\\nline\\nresource"];',
+      ),
+    );
+  });
+
   it('rejects containment cycles before mutating the graph', () => {
     const graph = createGraph({ metadataSchema: {} });
     const descriptor = { id: 'route:a', kind: 'route' as const, label: 'A' };
